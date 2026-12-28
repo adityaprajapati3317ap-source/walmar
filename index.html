@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Walmart $750 Gift Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#111;font-family:"Inter",sans-serif;max-width:480px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* TOP BAR */
+.topbar{background:#0071ce;padding:14px 20px;display:flex;align-items:center;gap:10px;}
+.topbar-brand{font-size:17px;font-weight:900;color:#fff;letter-spacing:0.2px;}
+.topbar-survey{font-size:17px;font-weight:400;color:rgba(255,255,255,0.85);}
+
+/* HERO */
+.hero{padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center;background:#fff;}
+.gift-card-wrap{
+  width:100%;max-width:190px;margin-bottom:18px;
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2);
+  background:linear-gradient(135deg,#0071ce 0%,#004c91 100%);
+  aspect-ratio:1.4/1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;color:#fff;
+}
+.gift-card-wrap::before{
+  content:"";position:absolute;inset:8px;border:2px solid rgba(255,255,255,0.25);border-radius:10px;
+}
+.gift-card-logo{font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:6px;opacity:0.95;}
+.gift-card-amount{font-size:36px;font-weight:900;line-height:1;}
+.gift-card-label{font-size:11px;font-weight:600;opacity:0.8;margin-top:4px;letter-spacing:0.5px;}
+.gift-ribbon{
+  position:absolute;top:0;right:18px;width:28px;height:100%;
+  background:linear-gradient(90deg,#ffc220,#ffe066,#ffc220);
+}
+.gift-ribbon::before{
+  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:12px solid #ffc220;
+}
+
+.hero-title{font-size:28px;font-weight:900;color:#111;text-align:center;line-height:1.2;margin-bottom:12px;}
+.hero-title span{color:#0071ce;}
+.hero-sub{font-size:14px;color:#666;text-align:center;line-height:1.7;margin-bottom:24px;max-width:340px;}
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:380px;
+  background:#0071ce;color:#fff;
+  font-family:"Inter",sans-serif;font-size:17px;font-weight:700;
+  padding:18px 24px;border-radius:50px;
+  text-decoration:none;
+  box-shadow:0 6px 20px rgba(0,113,206,0.35);
+  transition:transform 0.15s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+}
+.start-btn::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);animation:sweep 2.5s ease-in-out infinite;}
+@keyframes sweep{0%{left:-100%}60%,100%{left:130%}}
+.start-btn:active{transform:scale(0.97)}
+
+/* STEPS SECTION */
+.steps-section{padding:18px 20px 16px;background:#fff;}
+.section-title{font-size:18px;font-weight:900;color:#111;text-align:center;margin-bottom:14px;}
+
+.step-card{
+  background:#fff;
+  border:1.5px solid #f0f0f0;
+  border-radius:13px;
+  padding:12px 14px;
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:9px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.05);
+}
+.step-icon{
+  width:38px;height:38px;min-width:38px;
+  background:#e6f2fb;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.step-title{font-size:13.5px;font-weight:800;color:#111;margin-bottom:2px;}
+.step-desc{font-size:12px;color:#777;line-height:1.5;}
+
+/* COMMUNITY FEEDBACK */
+.community-section{padding:24px 20px 8px;background:#fff;}
+.community-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}
+.community-title{font-size:13px;font-weight:800;color:#111;letter-spacing:0.4px;text-transform:uppercase;}
+.community-count{font-size:12px;color:#999;margin-top:2px;}
+.community-sort{font-size:13px;color:#666;font-weight:500;}
+.comments-scroll{max-height:420px;overflow-y:auto;padding-right:4px;}
+.comments-scroll::-webkit-scrollbar{width:4px;}
+.comments-scroll::-webkit-scrollbar-thumb{background:#ddd;border-radius:4px;}
+
+.comment{display:flex;gap:12px;margin-bottom:20px;align-items:flex-start;}
+.avatar{width:40px;height:40px;min-width:40px;border-radius:50%;object-fit:cover;}
+.team-reply{padding-left:16px;}
+.team-avatar{width:40px;height:40px;min-width:40px;border-radius:50%;background:#0071ce;color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.comment-body{background:#f6f2ec;border-radius:0 14px 14px 14px;padding:12px 14px;flex:1;}
+.team-reply .comment-body{background:#e6f2fb;}
+.comment-name{font-size:14px;font-weight:800;color:#111;margin-bottom:4px;}
+.team-reply .comment-name{color:#0071ce;}
+.comment-text{font-size:13px;color:#333;line-height:1.6;}
+.comment-meta{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:#aaa;}
+.meta-like{color:#0071ce;font-weight:600;cursor:pointer;}
+.meta-thumb{margin-left:auto;font-size:12px;color:#666;}
+
+/* FAQ */
+.faq-section{padding:24px 20px;background:#fff;}
+.faq-title{font-size:21px;font-weight:900;color:#111;text-align:center;margin-bottom:16px;}
+.faq-item{border:1.5px solid #f0f0f0;border-radius:14px;margin-bottom:10px;overflow:hidden;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-size:15px;font-weight:600;color:#111;cursor:pointer;user-select:none;background:#fff;}
+.faq-chevron{font-size:18px;color:#aaa;transition:transform 0.25s;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
+.faq-a{font-size:13px;color:#555;line-height:1.65;max-height:0;overflow:hidden;padding:0 18px;transition:max-height 0.3s ease,padding 0.3s ease;background:#fff;}
+.faq-item.open .faq-a{max-height:200px;padding:0 18px 16px;}
+
+/* DISCLAIMER */
+.disclaimer{text-align:center;font-size:11px;color:#bbb;padding:12px 20px 32px;line-height:1.6;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#fff;border-radius:50px;padding:12px 20px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,0.14);font-size:13px;font-weight:600;color:#111;z-index:999;white-space:nowrap;opacity:0;transition:opacity 0.4s ease;pointer-events:none;max-width:90vw;}
+.toast.show{opacity:1;}
+.toast-dot{width:10px;height:10px;border-radius:50%;background:#0071ce;flex-shrink:0;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.comment-new{animation:fadeIn 0.5s ease;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-brand">Walmart</span>
+  <span class="topbar-survey">Rewards</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="gift-card-wrap">
+    <div class="gift-ribbon"></div>
+    <div class="gift-card-logo">WALMART</div>
+    <div class="gift-card-amount">$750</div>
+    <div class="gift-card-label">eGIFT CARD</div>
+  </div>
+
+  <h1 class="hero-title">Get a <span>$750</span> Walmart Gift Card!</h1>
+  <p class="hero-sub">You've been selected for our exclusive rewards program. Complete the steps below to unlock your gift card.</p>
+
+  <a href="https://linkthem.net/?offer_id=1913&aff_id=145283" class="start-btn" target="_blank" rel="noopener">
+    🎁 Claim Now →
+  </a>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="steps-section">
+  <h2 class="section-title">How It Works</h2>
+
+  <div class="step-card">
+    <div class="step-icon">👆</div>
+    <div>
+      <div class="step-title">Click "Claim Now"</div>
+      <div class="step-desc">Tap the button to get started.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">✉️</div>
+    <div>
+      <div class="step-title">Enter Your Email &amp; Basic Info</div>
+      <div class="step-desc">Tell us where to send your gift card.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">✅</div>
+    <div>
+      <div class="step-title">Complete 3–5 Simple Deals</div>
+      <div class="step-desc">Quick and easy to complete.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-icon">🎁</div>
+    <div>
+      <div class="step-title">Enjoy Your $750 Gift Card!</div>
+      <div class="step-desc">Delivered to your email once verified.</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY FEEDBACK -->
+<div class="community-section">
+  <div class="community-header">
+    <div>
+      <div class="community-title">Community Feedback</div>
+      <div class="community-count" id="commentCount">4,218 comments</div>
+    </div>
+    <div class="community-sort">Most Recent ▾</div>
+  </div>
+
+  <div class="comments-scroll" id="commentsScroll">
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Jessica M.</div>
+          <div class="comment-text">Got my $750 gift card and stocked up on groceries and household stuff — so worth it! 🛒</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 87</span>
+            <span>2h ago</span>
+            <span class="meta-thumb">👍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment team-reply">
+      <div class="team-avatar">W</div>
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Walmart Team</div>
+          <div class="comment-text">We love hearing that! 💙 Enjoy your shopping trip!</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 31</span>
+            <span>2h ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">David R.</div>
+          <div class="comment-text">Completed 4 deals in about 20 minutes. Card arrived in my inbox the next day. 100% legit!</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 62</span>
+            <span>4h ago</span>
+            <span class="meta-thumb">👍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Amber L.</div>
+          <div class="comment-text">Used the gift card on a new TV and some kitchen gadgets. Best decision ever! 📺</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 54</span>
+            <span>6h ago</span>
+            <span class="meta-thumb">👍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Marcus T.</div>
+          <div class="comment-text">Smooth process from start to finish. Did the deals, got my card. Simple as that.</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 41</span>
+            <span>9h ago</span>
+            <span class="meta-thumb">👍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <img class="avatar" src="https://randomuser.me/api/portraits/women/22.jpg" alt="">
+      <div>
+        <div class="comment-body">
+          <div class="comment-name">Sophie K.</div>
+          <div class="comment-text">Stocked up on kids' clothes and school supplies — the $750 went a long way. So grateful for this offer 🎒</div>
+          <div class="comment-meta">
+            <span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\D/g,''))+1)">❤️ 99</span>
+            <span>14h ago</span>
+            <span class="meta-thumb">👍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+      How does this work?
+      <span class="faq-chevron">⌄</span>
+    </div>
+    <div class="faq-a">Click "Claim Now", enter your details, then complete 3–5 simple deals from our partners to qualify for your $750 Walmart gift card.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+      How long do the deals take?
+      <span class="faq-chevron">⌄</span>
+    </div>
+    <div class="faq-a">You choose from available deal options at your own pace.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+      What are deals?
+      <span class="faq-chevron">⌄</span>
+    </div>
+    <div class="faq-a">Deals include trials, app downloads, and simple tasks from our marketing partners. You choose which ones work best for you.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+      When will I receive my reward?
+      <span class="faq-chevron">⌄</span>
+    </div>
+    <div class="faq-a">Your gift card is delivered digitally within 24–48 hours after all required steps are completed and verified.</div>
+  </div>
+</div>
+
+<p class="disclaimer">This is a promotional offer. Reward fulfillment subject to deal completion and verification.</p>
+
+<!-- LIVE TOAST -->
+<div class="toast show" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastMsg">Jessica from Chicago just claimed her gift card 🛒</span>
+</div>
+
+<script>
+const liveNames = [
+  {name:"Chris M.",avatar:"https://randomuser.me/api/portraits/men/45.jpg",text:"Smooth process. Did 4 deals, got my card the next morning.",ago:"just now"},
+  {name:"Rachel G.",avatar:"https://randomuser.me/api/portraits/women/29.jpg",text:"Groceries and a new vacuum covered. Thank you for this offer 🏠",ago:"just now"},
+  {name:"Tyler B.",avatar:"https://randomuser.me/api/portraits/men/73.jpg",text:"Legit! Works exactly as described. Highly recommend!",ago:"just now"},
+  {name:"Priya N.",avatar:"https://randomuser.me/api/portraits/women/82.jpg",text:"Got mine within 30 hours. Already shopping!",ago:"just now"},
+];
+
+const toastMessages = [
+  "Jessica from Chicago just claimed her gift card 🛒",
+  "Jake from Dallas just completed the process",
+  "Ashley from Houston just received $750",
+  "Tom from New York just claimed his gift card",
+  "Samantha from LA just completed the steps",
+  "Daniel from Miami just got rewarded 🎁",
+  "Emily from Phoenix just claimed her gift card",
+];
+
+let commentIndex = 0;
+let count = 4218;
+
+function addComment() {
+  const c = liveNames[commentIndex % liveNames.length];
+  commentIndex++;
+  count++;
+  document.getElementById('commentCount').textContent = count.toLocaleString() + ' comments';
+  const scroll = document.getElementById('commentsScroll');
+  const likes = Math.floor(Math.random()*40)+10;
+  const div = document.createElement('div');
+  div.className = 'comment comment-new';
+  div.innerHTML = `
+    <img class="avatar" src="${c.avatar}" alt="">
+    <div>
+      <div class="comment-body">
+        <div class="comment-name">${c.name}</div>
+        <div class="comment-text">${c.text}</div>
+        <div class="comment-meta"><span class="meta-like" onclick="this.textContent='❤️ '+(parseInt(this.textContent.replace(/\\D/g,''))+1)">❤️ ${likes}</span><span>${c.ago}</span><span class="meta-thumb">👍</span></div>
+      </div>
+    </div>
+  `;
+  scroll.insertBefore(div, scroll.firstChild);
+  setTimeout(addComment, 12000 + Math.random()*14000);
+}
+setTimeout(addComment, 12000 + Math.random()*14000);
+
+let toastIdx = 0;
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+function showToast() {
+  toastMsg.textContent = toastMessages[toastIdx % toastMessages.length];
+  toastIdx++;
+  toastEl.classList.add('show');
+  setTimeout(() => { toastEl.classList.remove('show'); }, 3500);
+  setTimeout(showToast, 10000 + Math.random()*10000 + 3500);
+}
+setTimeout(showToast, 5000);
+</script>
+
+</body>
+</html>
